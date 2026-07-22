@@ -46,8 +46,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
-import org.yaml.snakeyaml.external.biz.base64Coder.Base64Coder;
-import com.fasterxml.jackson.databind.ser.Serializers;
 
 public class CertificateHelper {
 	private static final Logger logger = LoggerFactory.getLogger(CertificateHelper.class);
@@ -112,7 +110,7 @@ public class CertificateHelper {
 				pk = (RSAPrivateKey) kf.generatePrivate(rsaPrivKeySpec);
 			} catch (ClassCastException e) {
 				logger.info("Can't read Private Key in format PKCS1 (will try with PKCS8)");
-				byte[] encoded = Base64Coder.decodeLines(strippedEncKey);
+				byte[] encoded = Base64.getDecoder().decode(strippedEncKey);
 				PKCS8EncodedKeySpec rsaPrivKeySpec = new PKCS8EncodedKeySpec(encoded);
 				KeyFactory kf = KeyFactory.getInstance("RSA");
 				pk = (RSAPrivateKey) kf.generatePrivate(rsaPrivKeySpec);
