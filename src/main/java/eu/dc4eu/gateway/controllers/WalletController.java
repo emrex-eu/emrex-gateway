@@ -8,7 +8,6 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,12 +26,6 @@ public class WalletController {
 
 	Logger logger = LoggerFactory.getLogger(WalletController.class);
 
-
-	private final StringHttpMessageConverter stringHttpMessageConverter;
-
-	public WalletController(StringHttpMessageConverter stringHttpMessageConverter) {
-		this.stringHttpMessageConverter = stringHttpMessageConverter;
-	}
 
 	@GetMapping("/wallet")
 	public String ewps(final Model model) {

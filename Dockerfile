@@ -1,4 +1,4 @@
-FROM maven:3.9.9-amazoncorretto-21 AS builder
+FROM maven:3.9.16-amazoncorretto-21 AS builder
 
 RUN mkdir -p /usr/src/app
 
